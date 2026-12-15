@@ -1,5 +1,57 @@
+
 {% load static %}
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}MGA School Manager{% endblock %}</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body>
-<nav class="nav"><a class="brand" href="{% url 'landing' %}"><span class="brand-mark">M</span><span>MGA <small>SCHOOL MANAGER</small></span></a><div class="nav-links"><a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'student-list' %}">Students</a><a href="{% url 'teacher-list' %}">Teachers</a></div><a class="nav-cta" href="{% url 'student-add' %}">Add student <span>+</span></a></nav>
-<main>{% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
-<footer><span>© {% now "Y" %} MGA School Manager</span><span>Simple tools for a thriving school community.</span></footer></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}MGA School Manager{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="nav">
+        <a class="brand" href="{% url 'landing' %}">
+            <span class="brand-mark">M</span>
+            <span>
+                MGA
+                <small>SCHOOL MANAGER</small>
+            </span>
+        </a>
+
+        <div class="nav-links">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'student-list' %}">Students</a>
+            <a href="{% url 'teacher-list' %}">Teachers</a>
+        </div>
+
+        <a class="nav-cta" href="{% url 'student-add' %}">
+            Add student <span>+</span>
+        </a>
+    </nav>
+
+    <main>
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <span>© {% now "Y" %} MGA School Manager</span>
+        <span>Simple tools for a thriving school community.</span>
+    </footer>
+
+</body>
+</html>

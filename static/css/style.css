@@ -12,3 +12,9 @@
 .confirm form{align-items:center}
 .confirm form .button{min-width:145px}
 .toolbar button{height:42px;min-width:86px;cursor:pointer;font:600 12px 'DM Sans',sans-serif}
+
+/* Keep CRUD forms clean and vertical */
+.form-grid{grid-template-columns:1fr;gap:18px}
+.field.wide{grid-column:auto}
+.record-form .field input,.record-form .field select,.record-form .field textarea{display:block;width:100%}
+.form-actions{justify-content:flex-start}
